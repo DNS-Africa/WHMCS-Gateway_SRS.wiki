@@ -32,16 +32,34 @@ Other points:
 - **USD** set up as a currency under **Configuration → System Settings → Currencies**, with a current exchange rate if your default currency is different. Gateway SRS prices are in USD.
 
 > [!IMPORTANT]
-> The sync uses the environment set in **Account Mode**. A WHMCS connected to OTE imports **OTE** prices. Only sync prices for your live store from a WHMCS connected to your **Live** account.
+> The sync uses the environment set in **Account Mode** under **Domain Registrars → Gateway SRS**. A WHMCS connected to OTE imports **OTE** prices. Only sync prices for your live store from a WHMCS connected to your **Live** account.
+
+![The Account Mode setting, here set to Testing (OTE Account)](images/account-mode.png)
 
 ## Run the sync
 
-1. Go to **Utilities → Registrar TLD Sync**.
-2. Choose **Gateway SRS**. WHMCS loads the price list and shows each extension with its cost and your current selling price.
-3. Set your **margin** (a percentage or a fixed amount) and any rounding you want.
-4. Tick the extensions to import. To add new extensions, tick them as well.
-5. Click **Import**.
-6. Go to **Configuration → System Settings → Domain Pricing** and check the imported prices. For each extension you sell through Gateway SRS, set **Auto Registration** to **Gateway SRS**.
+1. Go to **Utilities → Registrar TLD Sync**. The page is called **TLD Import & Pricing Sync**. You can also open it from **Click here to sync now** at the top of **Domain Pricing**.
+2. Click the **Gateway SRS** logo. WHMCS fetches the price list, which can take up to a minute.
+
+   ![Choosing Gateway SRS on the TLD Import & Pricing Sync page](images/tld-sync-choose-registrar.png)
+
+3. Set how WHMCS works out your selling prices:
+   - **Margin Type**: **Percentage** or a fixed amount.
+   - **Profit Margin**: the markup added to each cost price.
+   - **Round to Next**: rounds prices up to a tidy number, for example `.99`.
+   - **Sync Redemption/Grace Fee**: **Yes** also imports the redemption fee with the same markup.
+   - **Automatic Registration**: **Yes** sets Gateway SRS as the registrar for the extensions you import, so paid orders register automatically.
+
+   ![Margin, rounding, redemption fee and automatic registration options](images/tld-sync-options.png)
+
+4. Tick the extensions to import. **Auto-select TLDs associated with Registrar** ticks every extension already set to Gateway SRS. In the list, **Existing TLD** shows the extensions you already sell. A cell outlined in red means your current price is **below** the Gateway SRS cost.
+
+   ![The price list with cost, current price and margin for each extension (figures blurred)](images/tld-sync-prices.png)
+
+5. Click **Import N TLDs**, where N is the number of extensions you ticked.
+6. Go to **Configuration → System Settings → Domain Pricing** and check the imported prices. If you left **Automatic Registration** off, set **Auto Registration** to **Gateway SRS** for each extension you sell through Gateway SRS.
+
+   ![Domain Pricing with Auto Registration set to Gateway SRS](images/domain-pricing-auto-registration.png)
 
 Run the sync again whenever Gateway SRS publishes new prices, for example at a price-list change.
 

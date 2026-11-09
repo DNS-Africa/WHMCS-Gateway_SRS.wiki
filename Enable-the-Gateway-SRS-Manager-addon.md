@@ -27,17 +27,23 @@ modules/addons/gateway_srs_manager/
 1. In the WHMCS admin area, go to **Configuration → System Settings → Addon Modules**.
 2. Find **Gateway SRS Manager** and click **Activate**.
 
+![Gateway SRS Manager in the Addon Modules list, activated](images/addon-modules.png)
+
 ## 3. Give administrator roles access
 
 1. Still on **Addon Modules**, click **Configure** next to Gateway SRS Manager.
 2. Under **Access Control**, tick each administrator role that should use the manager. This is normally **Full Administrator** only.
 3. Click **Save Changes**.
 
+![Access Control for Gateway SRS Manager with Full Administrator ticked](images/addon-access-control.png)
+
 Each of those roles also needs the **Configure Domain Registrars** permission:
 
 1. Go to **Configuration → System Settings → Administrator Roles**.
 2. Click **Edit** on the role.
-3. Tick **Configure Domain Registrars** and click **Save Changes**.
+3. Under **Permissions**, tick **Configure Domain Registrars** and click **Save Changes**. WHMCS may ask you to confirm your password before it opens this page.
+
+![The Configure Domain Registrars permission ticked on an administrator role](images/role-configure-domain-registrars.png)
 
 > [!IMPORTANT]
 > The manager can install module updates and change DNSSEC records, both of which can affect live domains. Only give access to roles you'd trust with the registrar settings.
@@ -45,6 +51,8 @@ Each of those roles also needs the **Configure Domain Registrars** permission:
 ## 4. Open the manager
 
 Go to **Addons → Gateway SRS Manager**. You should see the installed module version, the token status and your account balance. Click **Check now** to refresh them.
+
+![The Gateway SRS Manager page showing the account balance panel and JWT status (balance figures blurred)](images/manager-overview.png)
 
 To manage a client's DNSSEC records, open the client's **Domains** tab and click **Manage DNSSEC records**. This opens the manager for that domain.
 

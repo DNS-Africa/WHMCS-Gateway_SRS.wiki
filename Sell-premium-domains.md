@@ -23,14 +23,16 @@ This guide sets WHMCS up so premium prices are looked up, marked up and passed t
 WHMCS only finds premium prices when the domain search asks Gateway SRS.
 
 1. Go to **Configuration → System Settings → Domain Pricing**.
-2. Next to **Lookup Provider**, click **Change**.
-3. Choose **Domain Registrars**, then **Gateway SRS**, and save.
+2. In the **Lookup Provider** panel on the right, click **Change**.
+3. Choose **Domain Registrars**, then **Gateway SRS**, and save. The panel then shows the Gateway SRS logo.
 
 ## 3. Turn on premium domains and set your markup
 
-1. On the same **Domain Pricing** page, switch **Premium Domains** on.
-2. Click **Configure** next to it and set your markup tiers. WHMCS adds the markup for the matching cost tier to the Gateway SRS cost.
+1. On the same **Domain Pricing** page, switch **Premium Domains** to **ON**. It's in the panel below Lookup Provider.
+2. Click **Configure** next to it and set your markup tiers. WHMCS adds the markup for the matching cost tier to the Gateway SRS cost. The button only becomes clickable once premium domains are on.
 3. Save.
+
+![Lookup Provider set to Gateway SRS, and the Premium Domains switch, shown here OFF](images/lookup-provider-premium.png)
 
 ## 4. Check it works
 
