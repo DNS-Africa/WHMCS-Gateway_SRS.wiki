@@ -10,6 +10,8 @@ Step-by-step guides for setting up and running the Gateway SRS registrar module 
 | --- | --- |
 | [Enable the Gateway SRS Manager addon](Enable-the-Gateway-SRS-Manager-addon) | You want the balance, DNSSEC, token status and one-click update pages, or an administrator can't open the manager. |
 | [Sell premium domains](Sell-premium-domains) | You want to sell premium names, or a premium registration fails with a charge or premium-price error. |
+| [Set low-balance alerts](Set-low-balance-alerts) | You want an email before your Gateway SRS credit runs out. |
+| [Sync your price list](Sync-your-price-list) | You want WHMCS to import Gateway SRS costs and set your selling prices. |
 
 ## Before you ask for help
 
