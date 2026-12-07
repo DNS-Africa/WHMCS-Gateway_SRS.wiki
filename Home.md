@@ -12,11 +12,23 @@ Step-by-step guides for setting up and running the Gateway SRS registrar module 
 | [Sell premium domains](Sell-premium-domains) | You want to sell premium names, or a premium registration fails with a charge or premium-price error. |
 | [Set low-balance alerts](Set-low-balance-alerts) | You want an email before your Gateway SRS credit runs out. |
 | [Sync your price list](Sync-your-price-list) | You want WHMCS to import Gateway SRS costs and set your selling prices. |
+| [Respond to connection and renewal alerts](Respond-to-connection-and-renewal-alerts) | You got an email or a red banner saying the API can't be reached, the login was rejected, or a paid domain isn't renewed. |
+
+## What the module reports to Gateway SRS
+
+Module versions after 5.0.0 send Gateway SRS a short installation report once a day and after you save the registrar settings. It helps Gateway SRS decide which WHMCS and PHP versions to support. The report contains:
+
+- a random installation ID, created once and stored in your WHMCS configuration
+- your WHMCS, PHP and module versions
+- the account mode (Live, OTE or DEV) and the authentication method (password or JWT)
+
+It never contains domains, clients, contacts, credentials, hostnames or URLs. It goes to the Gateway SRS portal you already use for your selected account mode, over the same connection as other API requests. Sending it never slows down or blocks registrar operations, and failures are only logged when **Debug** is on. There is no setting to turn it off.
 
 ## Before you ask for help
 
 1. Check which module version you run. It's shown in **Addons → Gateway SRS Manager**, and in the registrar settings under **Configuration → System Settings → Domain Registrars → Gateway SRS**.
-2. Turn on **Debug** in the registrar settings, repeat the action, and look in **Utilities → Logs → Module Log**. Passwords, tokens and contact details are never logged.
-3. Try the same action on a WHMCS connected to your Gateway SRS **OTE** account before you change anything on live.
+2. Turn on **Debug** in the registrar settings, repeat the action, and look in **Configuration → System Logs → Module Log**. Passwords, tokens and contact details are never logged.
+3. For a connection problem, look in **Configuration → System Logs → Activity Log** and search for `Gateway SRS`. The module records there when the API stopped answering and when it came back. See [where failures are recorded](Respond-to-connection-and-renewal-alerts#where-failures-are-recorded).
+4. Try the same action on a WHMCS connected to your Gateway SRS **OTE** account before you change anything on live.
 
 Still stuck? Email [support@gatewaysrs.com](mailto:support@gatewaysrs.com) with the module version, the domain name, and the exact error text.

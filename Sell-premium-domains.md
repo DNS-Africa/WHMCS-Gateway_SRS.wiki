@@ -107,4 +107,4 @@ To fix an order that failed this way:
 | The current premium price is unavailable for this operation; purchase stopped. | The registry returned no price for this action. | Try again later. If it keeps happening, contact Gateway SRS support with the domain name. |
 | The API cannot enforce a charge-only premium price for renewal or transfer. … | See **Limits** above. | Contact Gateway SRS support to renew or transfer this name. |
 
-Turn on **Debug** in the registrar settings and check **Utilities → Logs → Module Log** for the full request history.
+Turn on **Debug** in the registrar settings and check **Configuration → System Logs → Module Log** for the full request history.

@@ -6,5 +6,6 @@
 - [Sell premium domains](Sell-premium-domains)
 - [Set low-balance alerts](Set-low-balance-alerts)
 - [Sync your price list](Sync-your-price-list)
+- [Respond to connection and renewal alerts](Respond-to-connection-and-renewal-alerts)
 
 [Module guide](https://github.com/DNS-Africa/WHMCS-Gateway_SRS#readme) · [Releases](https://github.com/DNS-Africa/WHMCS-Gateway_SRS/releases)

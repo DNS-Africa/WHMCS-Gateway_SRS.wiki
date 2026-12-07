@@ -73,4 +73,4 @@ Run the sync again whenever Gateway SRS publishes new prices, for example at a p
 | An authentication or permission error | The portal user or JWT can't read the price list. | Check the credentials under **Domain Registrars → Gateway SRS**, and that the API user has billing and pricing permissions. |
 | An extension you sell is missing | It has no standard registration price on your price list, or it's a premium or special product. | Ask Gateway SRS support whether it's on your price list. |
 
-Turn on **Debug** in the registrar settings and check **Utilities → Logs → Module Log** for the request history.
+Turn on **Debug** in the registrar settings and check **Configuration → System Logs → Module Log** for the request history.
