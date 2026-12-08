@@ -44,27 +44,7 @@ On a WHMCS connected to your **OTE** account:
 
 If the name shows the standard price, go back to steps 2 and 3.
 
-## How a premium order flows
-
-```mermaid
-sequenceDiagram
-    participant C as Customer
-    participant W as WHMCS
-    participant M as Gateway SRS module
-    participant G as Gateway SRS
-    C->>W: Searches for a domain in the cart
-    W->>M: CheckAvailability
-    M->>G: Domain check with price quote
-    G-->>M: Premium, cost in USD
-    M-->>W: Premium cost
-    W->>W: Adds markup, saves the cost with the order
-    C->>W: Orders and pays
-    W->>M: RegisterDomain with premiumCost
-    M->>G: Fresh price quote
-    M->>M: Checks the saved cost still matches
-    M->>G: Create with price agreement
-    G-->>M: Registered
-```
+## If the price changes after the order
 
 The module gets a fresh quote before every premium registration, renewal and transfer. If the price has changed since the customer ordered, it stops instead of buying at a price nobody agreed to.
 
@@ -91,7 +71,7 @@ To fix an order that failed this way:
 ## Limits
 
 - **One-year terms only.** Gateway SRS quotes premium prices for one year, so longer premium terms are refused.
-- **Renewals and transfers need a fee quote.** If the registry only offers a charge quote for a premium renewal or transfer, the module stops, because it can't enforce the price.
+- **Some premium renewals and transfers need support.** If the module can't confirm the price of a premium renewal or transfer before buying it, it stops. Contact Gateway SRS support to renew or transfer the name.
 - **USD only.** A quote in any other currency stops the purchase.
 - The module never changes or approves a price on its own. Pricing and markup stay under your control in WHMCS.
 

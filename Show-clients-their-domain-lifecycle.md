@@ -6,7 +6,7 @@ A domain's page shows where the domain is between registration and deletion. It 
 
 ## What you need
 
-- A Gateway SRS domain in a zone with a lifecycle configured at the registry, such as co.za. Zones without one show no timeline.
+- A domain registered through Gateway SRS in a zone with an expiry timeline, such as co.za. Domains in other zones show no timeline.
 - A renewal price for the extension in **Configuration → System Settings → Domain Pricing**, in each currency your clients use.
 - For clients to renew after the expiry date: a grace period and a redemption grace period set for the extension in WHMCS (step 2).
 - A client area theme that prints `$hookOutput` on the domain details page. The stock WHMCS themes do.
@@ -26,7 +26,7 @@ The view has three parts:
    - whether the domain can be renewed or must be restored
    - what the client pays
 
-The stages and dates come from the registry's policy for the zone, so they match what Gateway SRS will do.
+The stages and dates come from Gateway SRS, so they match what happens to the domain at the registry.
 
 ## 1. Check the renewal prices
 
@@ -61,7 +61,7 @@ If grace and redemption fees are turned off on the **Domains** tab of **General 
 While WHMCS still offers the renewal, the client sees a button with the price:
 
 - **Renew at …** before the expiry date and during the stages the registry still renews.
-- **Restore at …** during the redemption period. Renewing a co.za domain in redemption restores it at the registry. The redemption fee in WHMCS should cover the registry's restore charge.
+- **Restore at …** during the redemption period. Renewing a domain during redemption restores it. Set the WHMCS redemption fee to cover the Gateway SRS redemption price on your price list.
 
 The button opens the WHMCS domain renewal page, where the client pays the same amount.
 
@@ -72,13 +72,13 @@ Administrators see the prices but no button. A note under their timeline says th
 - **Premium domains** are shown without prices, because WHMCS prices their renewal from the registrar's quote. So are extensions without a renewal price in the client's currency.
 - **Auto-renew invoices** use the domain's recurring amount, which can differ from the current renewal price the timeline shows.
 - The timeline is left out for domains that are pending or transferred away.
-- The view loads from the Gateway SRS API each time the page opens and waits at most 10 seconds. If the API can't be reached, the page shows without it.
+- If Gateway SRS can't be reached, the domain page shows without the timeline.
 
 ## Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
-| No timeline on the client's domain page | Check that the theme's `clientareadomaindetails.tpl` prints `{$hookOutput}`. Then check whether the admin domain tab shows a **Domain lifecycle** row. If it doesn't, the zone has no lifecycle at the registry, or the API couldn't be reached. Turn on **Debug** and look in **Utilities → Logs → Module Log**. |
+| No timeline on the client's domain page | Check that the theme's `clientareadomaindetails.tpl` prints `{$hookOutput}`. If the admin domain tab shows no **Domain lifecycle** row either, the zone has no expiry timeline or Gateway SRS couldn't be reached: turn on **Debug** and look in **Configuration → System Logs → Module Log**. |
 | **Not renewable online** right after the expiry date | Set the extension's grace and redemption periods in WHMCS (step 2). |
 | Stages show *Renew at the standard price* instead of an amount | The domain is premium, or the extension has no renewal price in the client's currency. Add the price in **Domain Pricing**. |
 | The timeline's price differs from the renewal invoice | Auto-renew invoices use the domain's recurring amount. Update it on the client's **Domains** tab if it should follow your current price list. |
