@@ -42,7 +42,7 @@ The timeline shows the price the client pays in WHMCS, never your Gateway SRS co
 
 Fees are set in your default currency and converted to the client's currency.
 
-Instead of entering prices by hand, you can import them from Gateway SRS with [Sync your price list](Sync-your-price-list). The sync sets the registration, renewal and transfer prices with your markup and, if you choose **Sync Redemption/Grace Fee**, the redemption fee as well. It doesn't set the grace fee or how long either period lasts, so do step 2 either way.
+Instead of entering prices by hand, you can import them from Gateway SRS with [Sync your price list](Sync-your-price-list). The sync sets the registration, renewal and transfer prices with your markup. If you choose **Sync Redemption/Grace Fee**, it also sets the redemption fee and how long the redemption period lasts. It doesn't set the grace period, because WHMCS imports one only with a grace fee, so do step 2 for the grace period either way.
 
 ## 2. Match the WHMCS grace and redemption periods to the registry
 
@@ -55,8 +55,8 @@ To let clients renew online for as long as the registry allows:
 1. Open a co.za domain's page in the admin area and look at its **Domain lifecycle** row. For each stage after the expiry date, note how long it lasts and what the registry allows. The ⓘ next to the stage name says *It can still be renewed*, *It can be restored* or *It can no longer be renewed*.
 2. Go to **Configuration → System Settings → Domain Pricing** and click the gear icon at the end of the extension's row. **Grace Period** and **Redemption Period** open under it.
 3. Under **Grace Period**, set **Duration** to the total days of the stages that can still be renewed, less one day. WHMCS counts the expiry date itself as a registered day.
-4. Under **Redemption Period**, set **Duration** to the length of the stage that can be restored.
-5. Enter a **Fee** for each period, or `0` to charge only the renewal price. If the price list sync imported the redemption fee, keep it.
+4. Under **Redemption Period**, set **Duration** to the length of the stage that can be restored. WHMCS starts the redemption period when the grace period ends, so set both.
+5. Enter a **Fee** for each period, or `0` to charge only the renewal price. If the price list sync set the redemption period and fee, keep them.
 6. Click **Save Changes** at the bottom of the page, then reload the domain's page. The stages after the expiry date now show prices.
 
 ![The .co.za row in Domain Pricing with its settings open: Grace Period 9 days with a 0.00 USD fee, and Redemption Period 20 days with a 22.00 USD fee.](images/lifecycle-domain-pricing-periods.png)
