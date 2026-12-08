@@ -13,6 +13,7 @@ Step-by-step guides for setting up and running the Gateway SRS registrar module 
 | [Set low-balance alerts](Set-low-balance-alerts) | You want an email before your Gateway SRS credit runs out. |
 | [Sync your price list](Sync-your-price-list) | You want WHMCS to import Gateway SRS costs and set your selling prices. |
 | [Respond to connection and renewal alerts](Respond-to-connection-and-renewal-alerts) | You got an email or a red banner saying the API can't be reached, the login was rejected, or a paid domain isn't renewed. |
+| [Show clients their domain lifecycle](Show-clients-their-domain-lifecycle) | You want clients to see when their domain stops resolving and what renewing costs, or they see **Not renewable online** after the expiry date. |
 
 ## What the module reports to Gateway SRS
 
